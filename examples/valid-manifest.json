@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "default_mode": "strict",
+  "zero_payload_retention": true,
+  "manifest_etag": "cop-manifest-20261207-v1",
+  "routes": [
+    {
+      "path_prefix": "/pdf-tools/",
+      "mode": "strict",
+      "egress": "none",
+      "artifacts": [
+        {
+          "url": "/static/wasm/sample-inspector.wasm",
+          "alg": "sha-256",
+          "digest": "ZfTIsFUZdMbBtQAxcD2H4e8RJn6qNahe06TEB4CBAuI=",
+          "bytes": 53
+        }
+      ]
+    }
+  ]
+}

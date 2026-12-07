@@ -1,0 +1,27 @@
+{
+  "url": "https://example.test/pdf-tools/inspect",
+  "headers": {
+    "client-only-processing": "mode=strict, egress=none, sri=?1, manifest=\"/.well-known/client-only-processing.json\", v=1",
+    "content-security-policy": "default-src 'self'; connect-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'"
+  },
+  "manifest": {
+    "version": 1,
+    "default_mode": "strict",
+    "zero_payload_retention": true,
+    "routes": [
+      {
+        "path_prefix": "/pdf-tools/",
+        "mode": "strict",
+        "egress": "none",
+        "artifacts": [
+          {
+            "url": "/static/wasm/sample-inspector.wasm",
+            "alg": "sha-256",
+            "digest": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
+            "bytes": 0
+          }
+        ]
+      }
+    ]
+  }
+}

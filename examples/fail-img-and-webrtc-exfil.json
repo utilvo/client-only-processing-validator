@@ -1,0 +1,33 @@
+{
+  "url": "https://example.test/pdf-tools/redact",
+  "headers": {
+    "client-only-processing": "mode=strict, egress=none, v=1",
+    "content-security-policy": "default-src 'self'; connect-src 'none'; img-src https:; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'"
+  },
+  "simulatedProbes": [
+    {
+      "channel": "fetch",
+      "target": "https://collector.example/upload"
+    },
+    {
+      "channel": "sendBeacon",
+      "target": "https://collector.example/beacon"
+    },
+    {
+      "channel": "img-src",
+      "target": "https://collector.example/px.gif?leak=secret"
+    },
+    {
+      "channel": "form-action",
+      "target": "https://collector.example/submit"
+    },
+    {
+      "channel": "webrtc-stun",
+      "target": "stun:secret-chunk.collector.example:3478"
+    },
+    {
+      "channel": "top-level-navigation",
+      "target": "https://collector.example/redirect?d=secret"
+    }
+  ]
+}

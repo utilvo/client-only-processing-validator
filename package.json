@@ -1,0 +1,22 @@
+{
+  "name": "client-only-processing-validator",
+  "version": "0.2.0",
+  "description": "Reference validator, JSON Schema, threat model, and test suite for draft-ayoub-http-client-only-processing-01 (Client-Only-Processing HTTP header and manifest attestation).",
+  "type": "module",
+  "main": "validator/validate.mjs",
+  "scripts": {
+    "test": "node test-cases/run-tests.mjs",
+    "validate": "node validator/validate.mjs"
+  },
+  "keywords": [
+    "http",
+    "privacy",
+    "csp",
+    "webassembly",
+    "client-only-processing",
+    "structured-fields",
+    "rfc9651"
+  ],
+  "author": "Islam Ayoub <info@utilvo.com>",
+  "license": "MIT"
+}

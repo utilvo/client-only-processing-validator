@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://utilvo.com/schemas/client-only-processing-manifest.v1.schema.json",
+  "title": "Client-Only-Processing Attestation Manifest (draft-01)",
+  "type": "object",
+  "required": [
+    "version",
+    "default_mode",
+    "zero_payload_retention",
+    "routes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "default_mode": {
+      "type": "string",
+      "enum": [
+        "strict",
+        "static-fetch"
+      ]
+    },
+    "zero_payload_retention": {
+      "type": "boolean"
+    },
+    "manifest_etag": {
+      "type": "string",
+      "minLength": 4
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path_prefix",
+          "mode",
+          "egress",
+          "artifacts"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path_prefix": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "strict",
+              "static-fetch"
+            ]
+          },
+          "egress": {
+            "type": "string",
+            "enum": [
+              "none",
+              "same-origin-static"
+            ]
+          },
+          "artifacts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "url",
+                "alg",
+                "digest",
+                "bytes"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "alg": {
+                  "type": "string",
+                  "enum": [
+                    "sha-256",
+                    "sha-384",
+                    "sha-512"
+                  ]
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9+/]{43,86}={0,2}$",
+                  "not": {
+                    "const": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+                  },
+                  "description": "Base64 cryptographic digest of the non-empty runtime artifact. The empty-input SHA-256 digest (47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=) is explicitly forbidden."
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 8
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
