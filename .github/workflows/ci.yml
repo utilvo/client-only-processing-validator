@@ -1,0 +1,32 @@
+name: Validator Test Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Run 8-case validator & WASM test suite
+        run: node test-cases/run-tests.mjs
+      - name: Verify CLI exit 0 on compliant fixture
+        run: node validator/validate.mjs examples/valid-strict-response.json
+      - name: Verify CLI exit 1 on empty-input SHA-256 fixture
+        run: |
+          set +e
+          node validator/validate.mjs examples/fail-empty-sha256-manifest.json
+          code=$?
+          if [ "$code" -ne 1 ]; then
+            echo "Expected exit code 1, got $code"
+            exit 1
+          fi
